@@ -1,0 +1,15 @@
+node_modules/
+dist-renderer/
+dist-electron/
+*.log
+*.tmp
+*.temp
+.DS_Store
+Thumbs.db
+coverage/
+
+# Go
+sidecar/bin/
+sidecar/.cache/
+sidecar/agentdeck.db
+

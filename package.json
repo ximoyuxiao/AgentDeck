@@ -1,0 +1,43 @@
+{
+  "name": "agent-deck",
+  "version": "0.1.0",
+  "main": "dist-electron/main.js",
+  "productName": "AgentDeck",
+  "description": "Local multi-agent project collaboration desktop tool",
+  "scripts": {
+    "dev": "npm run clean:main && concurrently -k \"npm:dev:renderer\" \"npm:dev:main\" \"npm:dev:electron\"",
+    "clean:main": "node -e \"const fs=require('fs'); fs.rmSync('dist-electron',{recursive:true,force:true});\"",
+    "dev:renderer": "vite",
+    "dev:main": "tsc -p tsconfig.main.json --watch --preserveWatchOutput",
+    "dev:electron": "wait-on tcp:4173 file:dist-electron/main.js && cross-env VITE_DEV_SERVER_URL=http://localhost:4173 electron .",
+    "build": "npm run build:renderer && npm run build:main",
+    "build:renderer": "vite build",
+    "build:main": "tsc -p tsconfig.main.json",
+    "lint": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.main.json --noEmit",
+    "test": "cd sidecar && go test ./..."
+  },
+  "keywords": [
+    "electron",
+    "react",
+    "go",
+    "agent"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "react": "^19.2.5",
+    "react-dom": "^19.2.5"
+  },
+  "devDependencies": {
+    "@types/node": "^25.6.0",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.0.1",
+    "concurrently": "^9.2.1",
+    "cross-env": "^10.1.0",
+    "electron": "^41.3.0",
+    "typescript": "^6.0.3",
+    "vite": "^8.0.10",
+    "wait-on": "^9.0.5"
+  }
+}
